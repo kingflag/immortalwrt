@@ -76,6 +76,7 @@ mediatek_setup_interfaces()
 	routerich,ax3000-ubootmod|\
 	routerich,be7200|\
 	ruijie,rg-x30e-pro|\
+	sl,3000-emmc|\
 	tenbay,wr3000k|\
 	teralink,tl3020-256mb|\
 	tplink,tl-7dr7250-v1)
