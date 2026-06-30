@@ -14,29 +14,30 @@ Merge Official Source
 Signed-off-by: Tianling Shen <cnsztl@immortalwrt.org>
 ```
 
-### MTK OpenWrt Feeds: [2459584](https://git01.mediatek.com/plugins/gitiles/openwrt/feeds/mtk-openwrt-feeds/+/24595844f63aebb6ccb9bcd28d9690dbfc541a46)
+### MTK OpenWrt Feeds: [0a3ac21](https://git01.mediatek.com/plugins/gitiles/openwrt/feeds/mtk-openwrt-feeds/+/0a3ac21dccc74e12d2b1263a636085c9fd532dd5)
 
 ```
-[][MAC80211][kernel-6.12][wed][Refactor wed msdu page ring init for next generation wifi chip compatible]
+[][HIGH][kernel/kernel-6.12][mt7988/87][eth][Fix incorrect HW LRO auto-learn refresh timer register]
 
 [Description]
-Refactor wed msdu page ring init for next generation wifi chip compatible
-and add mt76 patch for mp4.3 build pass
+Fix incorrect HW LRO auto-learn refresh timer register.
 
-[Root Cause]
+The original auto-learn refresh timer register is only applicable to
+LROv1. MT7988 uses LROv2, and the register is not shared between the
+two versions. As a result, the intended configuration value was never
+written to the correct register, causing offloaded flows to take at
+least 30 seconds to age out.
+
+Without this patch, candidate flows must wait at least 30 seconds
+before they have a chance to be offloaded, instead of the expected
+1 second.
+
+[Release-log]
 N/A
 
-[Solution]
-N/A
 
-[How to Verify]
-N/A
-
-[Info to Customer]
-N/A
-
-Change-Id: I65784a91c8657b65e0b7ab4961c3a7da8a7cab50
-Reviewed-on: https://gerrit.mediatek.inc/c/openwrt/feeds/mtk_openwrt_feeds/+/11890197
+Change-Id: I8da166f9b8a70809279493f3fc91975a86e53f84
+Reviewed-on: https://gerrit.mediatek.inc/c/openwrt/feeds/mtk_openwrt_feeds/+/12273616
 ```
 
 ### l1parser: [081bb31](https://github.com/chasey-dev/l1parser/commit/081bb31211efc74594d25bfd1bb5811f3408a205)
