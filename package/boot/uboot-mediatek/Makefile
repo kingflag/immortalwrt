@@ -1081,6 +1081,18 @@ define U-Boot/mt7986_glinet_gl-mt6000
   DEPENDS:=+trusted-firmware-a-mt7986-emmc-ddr4
 endef
 
+define U-Boot/mt7986_clx_s20p
+  NAME:=CLX S20P
+  BUILD_SUBTARGET:=filogic
+  BUILD_DEVICES:=clx_s20p
+  UBOOT_CONFIG:=mt7986a_clx_s20p
+  UBOOT_IMAGE:=u-boot.fip
+  BL2_BOOTDEV:=emmc
+  BL2_SOC:=mt7986
+  BL2_DDRTYPE:=ddr4
+  DEPENDS:=+trusted-firmware-a-mt7986-emmc-ddr4
+endef
+
 define U-Boot/mt7986_jdcloud_re-cp-03
   NAME:=JDCloud RE-CP-03
   BUILD_SUBTARGET:=filogic
@@ -1724,6 +1736,7 @@ UBOOT_TARGETS := \
 	mt7986_bananapi_bpi-r3-nor \
 	mt7986_bananapi_bpi-r3-mini-emmc \
 	mt7986_bananapi_bpi-r3-mini-snand \
+	mt7986_clx_s20p \
 	mt7986_glinet_gl-mt6000 \
 	mt7986_jdcloud_re-cp-03 \
 	mt7986_mercusys_h90x-v1 \
