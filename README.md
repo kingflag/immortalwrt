@@ -16,6 +16,12 @@ Branch provenance:
   `openwrt-25.12` (commit `8ad73ba681cad9344e94cd4ca2093d681fe28471`). The full source,
   contents and purpose — including MediaTek proprietary Wi-Fi drivers/firmware that
   cannot be submitted upstream — are documented in the `README.md` of that branch.
+  It is kept as a dedicated branch and must not be merged into `master`: `master`
+  tracks upstream ImmortalWrt `SNAPSHOT` while `mt798x-25.12` is based on the
+  `openwrt-25.12` release branch; the two diverged on 2025-12-11 and have since
+  accumulated ~7,345 (`master`) and ~1,414 (`openwrt-25.12`) unique commits, so a
+  merge would conflict broadly, mix incompatible trees and pollute `master` with
+  non-upstreamable vendor drivers.
 - `s20p-support`, `s20p-support-official`, `ags21-support` — personal device-support
   branches for CLX S20P and Aigo AGS21.
 
