@@ -2378,6 +2378,7 @@ endef
 
 $(eval $(call KernelPackage,mediatek_hnat))
 
+
 define KernelPackage/atlantic
   SUBMENU:=$(NETWORK_DEVICES_MENU)
   TITLE:=Aquantia AQtion 10Gbps Ethernet NIC
