@@ -5,22 +5,57 @@
 This branch is based on official
 [`immortalwrt/immortalwrt`](https://github.com/immortalwrt/immortalwrt)
 branch `openwrt-24.10` (commit `dddb32150f89291c0b68e58dfdf098bfee0691fa`,
-2026-12-23) with the MediaTek vendor Wi-Fi stack imported from
+2026-12-23), with the MediaTek MT798x vendor support imported from
 [`padavanonly/immortalwrt-mt798x-mtwifi`](https://github.com/padavanonly/immortalwrt-mt798x-mtwifi)
 branch `openwrt-24.10-6.6` (commit `c377f2a9263b499a6656a290481e19a9824629ea`).
 
-- **Contents**: `package/mtk` vendor Wi-Fi packages (`mt_wifi`, `warp`,
-  `conninfra`, `wifi-profile`, `mtwifi-cfg`, `datconf`), `iwinfo` MTK
-  patches, legacy `wifi-scripts`/netifd integration, `wifi_utility` kernel
-  support and the PCIe Wi-Fi reset patches, plus the required
-  `CONFIG_WIRELESS_EXT`/WEXT kernel options.
-- **Scope / notes**: only the Wi-Fi stack is imported for now. The
-  padavanonly board DTS/profiles and the vendor HNAT/`mtk_eth_soc` kernel
-  patch series are not included yet (40 of the 191 vendor patches conflict
-  with the newer 6.6.163 kernel tree); `kmod-mt_wifi`/`kmod-warp` therefore
-  do not depend on `kmod-mediatek_hnat` on this branch.
-- **Proprietary**: contains non-upstreamable MediaTek proprietary drivers
-  and firmware; do not submit these changes to official ImmortalWrt.
+## Source and purpose
+
+- **Upstream base**: official ImmortalWrt `openwrt-24.10`
+  (`dddb32150f89291c0b68e58dfdf098bfee0691fa`), Linux 6.6.163.
+- **Imported source**: `padavanonly/immortalwrt-mt798x-mtwifi`,
+  `openwrt-24.10-6.6` (`c377f2a9263b499a6656a290481e19a9824629ea`). This
+  tree carries MediaTek's MT798x vendor Wi-Fi and Ethernet SDK changes that
+  are not accepted by upstream OpenWrt/ImmortalWrt.
+- **Purpose**: provide a complete MT798x 24.10 build tree in
+  `kingflag/immortalwrt` — vendor Wi-Fi, board support, boot packages,
+  default configs and the vendor Ethernet/HNAT data path — without adding
+  extra external repositories to the build workflow.
+
+## Included contents
+
+- **Vendor Wi-Fi**: `package/mtk` drivers (`mt_wifi`, `warp`, `conninfra`,
+  `wifi-profile`, `mtwifi-cfg`, `datconf`), `iwinfo` MTK extensions,
+  legacy `wifi-scripts`/netifd integration, `wifi_utility` kernel support
+  and PCIe Wi-Fi reset patches, plus the required
+  `CONFIG_WIRELESS_EXT`/WEXT options. `kmod-mt_wifi` and `kmod-warp`
+  depend on `kmod-mediatek_hnat`.
+- **MT798x board support**: MediaTek `filogic` DTS/DTSI files,
+  `image/filogic.mk` device profiles, `filogic`/`base-files` board
+  detection, LED, network, Wi-Fi MAC and upgrade scripts, plus
+  `defconfig/` MT7981/MT7986 default configurations.
+- **Boot packages**: `package/boot/uboot-mediatek`,
+  `package/boot/arm-trusted-firmware-mediatek` and
+  `package/boot/uboot-envtools` board definitions/patches.
+- **Kernel / Ethernet**: MediaTek vendor and SDK patch series
+  (`target/linux/mediatek/patches-6.6`, 311 patches) including HNAT
+  (`mtk_hnat`), `mtk_eth_soc` offload/PPE/WED/LRO/RSS support, generic
+  backport/pending/hack patches for Linux 6.6 (615 patches; 926 kernel
+  patches in total), and the required `files`/`files-6.6` overlays.
+  `package/kernel/linux/modules/netdevices.mk` provides the
+  `kmod-mediatek_hnat` package.
+
+## Vendored changes and compatibility notes
+
+- The vendor series was rebased/adapted onto the newer Linux 6.6.163 tree
+  used by official `openwrt-24.10`. Board-conflicting vendor patches
+  (`999-2605`, `999-2710`, `999-2711`, `999-2719`) were adjusted to the
+  upstream kernel context; obsolete duplicate patches and overlays
+  superseded by official 24.10 were dropped. All kernel patches were
+  checked against Linux 6.6.163 with GNU patch.
+- This branch is intentionally standalone and contains proprietary,
+  non-upstreamable MediaTek drivers and firmware. Do not submit these
+  changes to official ImmortalWrt; do not merge this branch into `master`.
 
 # Project ImmortalWrt
 

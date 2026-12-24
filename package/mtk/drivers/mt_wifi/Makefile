@@ -285,6 +285,7 @@ define KernelPackage/mt_wifi
   TITLE:=MTK wifi AP driver
   DEPENDS:=+wifi-dats
   DEPENDS+=+kmod-conninfra
+  DEPENDS+=+kmod-mediatek_hnat
   FILES:=$(PKG_BUILD_DIR)/mt_wifi_ap/mt_wifi.ko \
 	$(PKG_BUILD_DIR)/mt_wifi/embedded/plug_in/warp_proxy/mtk_warp_proxy.ko
   DEPENDS+=+kmod-warp
