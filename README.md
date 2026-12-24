@@ -32,6 +32,16 @@ branch `openwrt-25.12` (commit `8ad73ba681cad9344e94cd4ca2093d681fe28471`,
   not submit these changes to official ImmortalWrt. To update, rebase a newer
   chasey-dev `25.12` snapshot onto the then-current official `openwrt-25.12` and
   repeat the parity step.
+- **Why a separate branch (not merged into `master`)**: this fork's `master`
+  tracks `immortalwrt/immortalwrt` `master` (the `SNAPSHOT` development line),
+  while this branch is based on the `openwrt-25.12` release branch. The two
+  official branches diverged on 2025-12-11; since then `master` has ~7,345
+  unique commits and `openwrt-25.12` ~1,414. Merging this vendor tree into
+  `master` would therefore hit widespread conflicts, mix incompatible
+  release/development trees, and break the 25.12 kernel/config expectations used
+  by `wrt_action`. It would also pollute `master` with non-upstreamable
+  MediaTek Wi-Fi drivers/firmware and make syncing upstream and maintaining the
+  other device branches (`s20p-support-official`, `ags21-support`) harder.
 
 ## Commit Cutoff Revisions
 
