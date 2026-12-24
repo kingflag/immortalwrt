@@ -4,6 +4,35 @@
 This repository is worked on ImmortalWrt with MTK OpenWrt Feeds patches imported.
 ```
 
+## Branch `mt798x-25.12` (kingflag/immortalwrt)
+
+> Provenance and purpose of the rebased branch.
+
+This branch (`mt798x-25.12`) is a rebased copy of
+[`chasey-dev/immortalwrt-mt798x-rebase`](https://github.com/chasey-dev/immortalwrt-mt798x-rebase)
+branch `25.12` (commit `475b0929907b...`, 2026-12-23) on top of
+[`immortalwrt/immortalwrt`](https://github.com/immortalwrt/immortalwrt)
+branch `openwrt-25.12` (commit `8ad73ba681cad9344e94cd4ca2093d681fe28471`,
+2026-12-23).
+
+- **Source**: 337 chasey-only commits (314 non-merge; 23 merge commits from
+  "Merge ImmortalWrt Source" / "Merge MTK OpenWrt Feeds" were linearised during
+  the rebase) were replayed onto the official base, followed by a parity commit
+  that keeps the tree identical to the source snapshot (1118 files changed,
+  +261,997 / -6,625 lines).
+- **Contents**: MediaTek MT798x vendor Wi-Fi stack imported from MTK OpenWrt
+  Feeds (`package/mtk/drivers/{mt_wifi,warp,conninfra,wifi-profile}` and related
+  applications, including proprietary firmware binaries), `defconfig/` profiles
+  and MTK device/board patches and profiles (including Bananapi BPI-R3 Mini, Aigo
+  AGS21, CLX S20P/S20L/S20M and other MT798x boards).
+- **Purpose**: firmware source used by `kingflag/wrt_action` for 25.12 builds
+  (`chasey-25.12` variant), so MT798x targets get MediaTek vendor Wi-Fi instead
+  of upstream mt76.
+- **Notes**: contains non-upstreamable MediaTek proprietary drivers/firmware; do
+  not submit these changes to official ImmortalWrt. To update, rebase a newer
+  chasey-dev `25.12` snapshot onto the then-current official `openwrt-25.12` and
+  repeat the parity step.
+
 ## Commit Cutoff Revisions
 
 ### ImmortalWrt: [8ad73ba](https://github.com/immortalwrt/immortalwrt/commit/8ad73ba681cad9344e94cd4ca2093d681fe28471)
