@@ -40,10 +40,16 @@ branch `openwrt-24.10-6.6` (commit `c377f2a9263b499a6656a290481e19a9824629ea`).
 - **Kernel / Ethernet**: MediaTek vendor and SDK patch series
   (`target/linux/mediatek/patches-6.6`, 311 patches) including HNAT
   (`mtk_hnat`), `mtk_eth_soc` offload/PPE/WED/LRO/RSS support, generic
-  backport/pending/hack patches for Linux 6.6 (615 patches; 926 kernel
+  backport/pending/hack patches for Linux 6.6 (617 patches; 928 kernel
   patches in total), and the required `files`/`files-6.6` overlays.
   `package/kernel/linux/modules/netdevices.mk` provides the
   `kmod-mediatek_hnat` package.
+- **Other padavanonly sync changes**: `emortal/autocore`,
+  `autoksmbd`/`autosamba` helper updates, `fancontrol` and
+  `luci-app-fancontrol`, firewall4 fullcone/flow-offload patches,
+  dnsmasq CVE patches, uhttpd/wireless-tools updates, the padavanonly
+  PPPoE-GRO and BCM fullcone-NAT generic kernel patches, the refreshed
+  igc VLAN backport, and the matching `dl/` source tarballs.
 
 ## Vendored changes and compatibility notes
 
@@ -51,8 +57,12 @@ branch `openwrt-24.10-6.6` (commit `c377f2a9263b499a6656a290481e19a9824629ea`).
   used by official `openwrt-24.10`. Board-conflicting vendor patches
   (`999-2605`, `999-2710`, `999-2711`, `999-2719`) were adjusted to the
   upstream kernel context; obsolete duplicate patches and overlays
-  superseded by official 24.10 were dropped. All kernel patches were
-  checked against Linux 6.6.163 with GNU patch.
+  superseded by official 24.10 were dropped. Four padavanonly generic
+  patches were not imported because they conflict with Linux 6.6.163:
+  the PPP `IFF_NO_QUEUE` and genphy C45 helper backports are already
+  present in 6.6.163, and the two old MIPS TLB reverts target a code
+  layout replaced upstream. All 928 kernel patches were checked against
+  Linux 6.6.163 with GNU patch.
 - This branch is intentionally standalone and contains proprietary,
   non-upstreamable MediaTek drivers and firmware. Do not submit these
   changes to official ImmortalWrt; do not merge this branch into `master`.
