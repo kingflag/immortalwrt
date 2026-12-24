@@ -5,6 +5,20 @@
 ImmortalWrt is a fork of [OpenWrt](https://openwrt.org), with more packages ported, more devices supported, default optimized profiles and localization modifications for mainland China users.<br/>
 Compared to upstream, we allow to use (non-upstreamable) modifications/hacks to provide better feature/performance/support.
 
+## Personal fork (`kingflag/immortalwrt`)
+
+This repository is a fork of [immortalwrt/immortalwrt](https://github.com/immortalwrt/immortalwrt).
+Branch provenance:
+
+- `mt798x-25.12` — MT798x vendor-Wi-Fi firmware source for `kingflag/wrt_action` 25.12 builds.
+  Rebased from [chasey-dev/immortalwrt-mt798x-rebase](https://github.com/chasey-dev/immortalwrt-mt798x-rebase)
+  branch `25.12` (commit `475b0929907b2fbc85420efc7ad4fcf588c8fc57`) onto official
+  `openwrt-25.12` (commit `8ad73ba681cad9344e94cd4ca2093d681fe28471`). The full source,
+  contents and purpose — including MediaTek proprietary Wi-Fi drivers/firmware that
+  cannot be submitted upstream — are documented in the `README.md` of that branch.
+- `s20p-support`, `s20p-support-official`, `ags21-support` — personal device-support
+  branches for CLX S20P and Aigo AGS21.
+
 Default login address: http://192.168.1.1 or http://immortalwrt.lan, username: __root__, password: _none_.
 
 ## Download
