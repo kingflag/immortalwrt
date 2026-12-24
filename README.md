@@ -1,5 +1,27 @@
 <img src="https://avatars.githubusercontent.com/u/53193414?s=200&v=4" alt="logo" width="200" height="200" align="right">
 
+# Branch `mt798x-24.10` (kingflag/immortalwrt)
+
+This branch is based on official
+[`immortalwrt/immortalwrt`](https://github.com/immortalwrt/immortalwrt)
+branch `openwrt-24.10` (commit `dddb32150f89291c0b68e58dfdf098bfee0691fa`,
+2026-12-23) with the MediaTek vendor Wi-Fi stack imported from
+[`padavanonly/immortalwrt-mt798x-mtwifi`](https://github.com/padavanonly/immortalwrt-mt798x-mtwifi)
+branch `openwrt-24.10-6.6` (commit `c377f2a9263b499a6656a290481e19a9824629ea`).
+
+- **Contents**: `package/mtk` vendor Wi-Fi packages (`mt_wifi`, `warp`,
+  `conninfra`, `wifi-profile`, `mtwifi-cfg`, `datconf`), `iwinfo` MTK
+  patches, legacy `wifi-scripts`/netifd integration, `wifi_utility` kernel
+  support and the PCIe Wi-Fi reset patches, plus the required
+  `CONFIG_WIRELESS_EXT`/WEXT kernel options.
+- **Scope / notes**: only the Wi-Fi stack is imported for now. The
+  padavanonly board DTS/profiles and the vendor HNAT/`mtk_eth_soc` kernel
+  patch series are not included yet (40 of the 191 vendor patches conflict
+  with the newer 6.6.163 kernel tree); `kmod-mt_wifi`/`kmod-warp` therefore
+  do not depend on `kmod-mediatek_hnat` on this branch.
+- **Proprietary**: contains non-upstreamable MediaTek proprietary drivers
+  and firmware; do not submit these changes to official ImmortalWrt.
+
 # Project ImmortalWrt
 
 ImmortalWrt is a fork of [OpenWrt](https://openwrt.org), with more packages ported, more devices supported, default optimized profiles and localization modifications for mainland China users.<br/>
